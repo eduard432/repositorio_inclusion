@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Click Inclusivo
+
+A simple accessibility-focused Next.js project that presents curated digital inclusion resources as MDX articles. The app includes an accessible homepage, article cards, and a speech narrator button for reading content aloud.
+
+![Main Page](images/mainpage.png)
+
+## Features
+
+- Homepage with article cards linking to accessibility resources
+- Support for MDX article content in `src/content`
+- Speech narration button using the Web Speech API
+- Static article routes generated for blog entries
+- Tailwind CSS styling and Google Fonts integration
+
+
+![Example article](images/article.png)
+
+## Pages
+
+- `/` - Main landing page with clickable cards
+- `/articles/blog1` through `/articles/blog5` - Individual accessibility articles loaded from MDX files
+
+## Project Structure
+
+- `src/app/layout.tsx` — Root layout with site metadata and the narrator component
+- `src/app/page.tsx` — Home page displaying article cards
+- `src/app/Narrador.tsx` — Client-side speech narration button
+- `src/app/articles/[slug]/page.tsx` — Dynamic MDX article loader
+- `src/content/*.mdx` — Accessibility article content
+
+## Technologies
+
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- MDX support via `@next/mdx`
 
 ## Getting Started
 
-First, run the development server:
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Run the development server:
+   ```bash
+   npm run dev
+   ```
+3. Open the app in your browser at `http://localhost:3000`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Build and Production
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Build the project:
+  ```bash
+  npm run build
+  ```
+- Start the production server:
+  ```bash
+  npm run start
+  ```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The narrator button appears at the bottom-right of the page and reads the page text aloud using Spanish (`es-ES`) speech synthesis.
+- Article pages are statically generated with fixed slugs defined in `generateStaticParams()`.
